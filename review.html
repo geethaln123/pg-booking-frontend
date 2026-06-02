@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Customer Reviews</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+.box{
+    background-color: white;
+    width: 500px;
+    margin: auto;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 10px;
+}
+
+.review{
+    background-color: #e6e6e6;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+button{
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+textarea{
+    width: 90%;
+    padding: 10px;
+}
+
+img{
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Customer Reviews</h1>
+
+<textarea id="reviewText"
+placeholder="Write your review"
+rows="4"></textarea>
+
+<br><br>
+
+<input type="file" id="imageInput">
+
+<br><br>
+
+<button onclick="addReview()">
+Post Review
+</button>
+
+<p id="msg"></p>
+
+<div id="reviews">
+
+<div class="review">
+
+<p>Very clean rooms and good food ⭐⭐⭐⭐</p>
+
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function addReview(){
+
+    let text =
+    document.getElementById("reviewText").value;
+
+    let image =
+    document.getElementById("imageInput").files[0];
+
+    let reviewDiv =
+    document.createElement("div");
+
+    reviewDiv.className = "review";
+
+    let reviewText =
+    document.createElement("p");
+
+    reviewText.innerHTML = text;
+
+    reviewDiv.appendChild(reviewText);
+
+    if(image){
+
+        let img =
+        document.createElement("img");
+
+        img.src =
+        URL.createObjectURL(image);
+
+        reviewDiv.appendChild(img);
+
+    }
+
+    document.getElementById("reviews")
+    .appendChild(reviewDiv);
+
+    document.getElementById("msg")
+    .innerHTML = "Review Posted Successfully 🎉";
+
+}
+
+</script>
+
+</body>
+</html>
